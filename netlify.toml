@@ -1,0 +1,3 @@
+[build]
+  command = "mkdir -p dist && cp 'lumen(beta).html' dist/index.html"
+  publish = "dist"
