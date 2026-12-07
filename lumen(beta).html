@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumen — Elige mejor</title>
+<meta name="description" content="Lumen: descubre, compara y elige productos con herramientas inteligentes. Fase 1 con datos de demostración.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceef7;--fg:#14161f;--mut:#555b72;--gl:rgba(255,255,255,.55);--gb:rgba(255,255,255,.8);--ac:#5b6cff;--a2:#ff6fae;--sh:0 12px 40px rgba(40,50,110,.13);--ok:#16a06a;--ko:#e0455f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0c14;--fg:#f2f4fb;--mut:#a0a6bf;--gl:rgba(255,255,255,.07);--gb:rgba(255,255,255,.15);--sh:0 12px 40px rgba(0,0,0,.45);--ok:#3ddc97;--ko:#ff7a90}}
+:root[data-theme=dark]{--bg:#0a0c14;--fg:#f2f4fb;--mut:#a0a6bf;--gl:rgba(255,255,255,.07);--gb:rgba(255,255,255,.15);--sh:0 12px 40px rgba(0,0,0,.45);--ok:#3ddc97;--ko:#ff7a90}
+*,*::before,*::after{box-sizing:border-box}html{height:100%;scroll-padding-top:90px}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:500 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40vw 40vw at 10% 5%,rgba(91,108,255,.35),transparent 70%),radial-gradient(35vw 35vw at 90% 20%,rgba(255,111,174,.28),transparent 70%),radial-gradient(45vw 45vw at 50% 100%,rgba(60,210,200,.22),transparent 70%)}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.04;font-weight:700}
+h1{font-size:clamp(2.6rem,7.5vw,5.6rem)}h2{font-size:clamp(1.9rem,4.4vw,3.2rem)}h3{font-size:1.15rem;letter-spacing:-.02em}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}.sec{padding:56px 0}.mut{color:var(--mut)}.k{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.glass{background:var(--gl);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border:1px solid var(--gb);border-radius:24px;box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.4)}
+header{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:50;margin:10px auto 0;max-width:1140px;padding:0 12px}
+nav.glass{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 18px;border-radius:999px}
+.logo{font-weight:800;letter-spacing:-.04em;font-size:1.25rem;margin-right:auto}.logo em{font-size:1.5rem}
+nav a.l{padding:8px 14px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--mut);transition:.25s}nav a.l:hover,nav a.l.on{background:var(--gb);color:var(--fg)}
+.bn{display:none}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:700;background:linear-gradient(135deg,var(--ac),var(--a2));color:#fff;box-shadow:0 8px 24px rgba(91,108,255,.35);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn.g{background:var(--gl);color:var(--fg);box-shadow:none;border:1px solid var(--gb)}.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.chip{border:1px solid var(--gb);background:var(--gl);border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:600;transition:.2s}.chip.on{background:var(--ac);color:#fff;border-color:transparent}
+input[type=text],select{width:100%;border:1px solid var(--gb);background:var(--gl);color:var(--fg);border-radius:16px;padding:14px 18px;font:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.hero{padding:70px 0 30px;text-align:center}.hero p{max-width:560px;margin:20px auto 30px;font-size:1.1rem}
+.sb{position:relative;max-width:640px;margin:0 auto;text-align:left}.sb input{padding:20px 26px;border-radius:999px;font-size:1.05rem}
+.sg{position:absolute;left:0;right:0;top:calc(100% + 8px);padding:8px;z-index:5}.sg a{display:flex;justify-content:space-between;padding:10px 14px;border-radius:14px}.sg a:hover{background:var(--gb)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.grid.list{grid-template-columns:1fr}
+.card{padding:14px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.card:hover{transform:translateY(-6px)}
+.list .card{flex-direction:row;align-items:center}.list .card .ph{width:140px;flex:none;aspect-ratio:1}
+.ph{position:relative;aspect-ratio:4/3;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,hsl(var(--h) 85% 68%),hsl(calc(var(--h) + 55) 80% 48%));overflow:hidden}
+.ph span{font-size:3.4rem;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3));animation:fl 6s ease-in-out infinite}.ph b{position:absolute;top:10px;left:10px;font-size:.62rem;letter-spacing:.12em;background:rgba(0,0,0,.35);color:#fff;padding:3px 9px;border-radius:99px}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.4),transparent 40%)}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.sc{font-weight:800;padding:3px 10px;border-radius:99px;background:var(--gb);font-size:.85rem}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.tg{font-size:.7rem;padding:3px 9px;border-radius:99px;background:rgba(91,108,255,.16);color:var(--ac);font-weight:700}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--gb);background:var(--gl);display:grid;place-items:center;transition:.2s}.ib.on{background:var(--a2);color:#fff}.ib.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.35)}}
+.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.pad{padding:26px}
+main>div{animation:in .5s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.rv{opacity:0;transform:translateY(22px);transition:.8s cubic-bezier(.2,.8,.2,1)}.rv.v{opacity:1;transform:none}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--gb)}.tw{overflow-x:auto}
+.best{color:var(--ok);font-weight:800}.worst{color:var(--ko)}
+.bar{height:8px;border-radius:9px;background:var(--gb);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--ac),var(--a2));transition:width 1s}
+.empty{text-align:center;padding:50px 20px}.empty big{font-size:3rem;display:block}
+.sk{height:300px;border-radius:24px;background:linear-gradient(100deg,var(--gl) 30%,var(--gb) 50%,var(--gl) 70%);background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.rad{width:100%;max-width:440px;margin:auto;display:block;overflow:visible}.rad polygon{animation:rp .8s both;transform-origin:180px 180px}@keyframes rp{from{opacity:0;transform:scale(.4)}}
+#tip{position:fixed;z-index:80;pointer-events:none;padding:6px 12px;border-radius:12px;font-size:.8rem;font-weight:700;background:var(--fg);color:var(--bg);opacity:0;transition:opacity .15s}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;padding:12px 22px;z-index:90;transition:.35s}#toast.s{opacity:1;transform:translate(-50%,0)}
+.pl{list-style:none;padding:0;margin:0}.pl li{padding:8px 0;border-bottom:1px solid var(--gb)}
+footer{padding:50px 0 120px}footer p{max-width:640px}
+.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;padding:10px 14px;display:none;gap:10px;align-items:center}.tray.s{display:flex}
+@media(max-width:760px){nav a.l{display:none}nav.glass{padding-left:16px}.bn{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;justify-content:space-around;padding:8px;border-radius:28px}.bn a{display:flex;flex-direction:column;align-items:center;font-size:.64rem;font-weight:700;color:var(--mut);padding:6px 8px;border-radius:18px;gap:1px}.bn a span{font-size:1.25rem}.bn a.on{color:var(--fg);background:var(--gb)}.hero{padding-top:40px}.sec{padding:36px 0}.list .card{flex-direction:column;align-items:stretch}.list .card .ph{width:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<header><nav class="glass" aria-label="Principal"><a class="logo" href="#home">lumen<em>.</em></a>
+<a class="l" data-r="home" href="#home">Inicio</a><a class="l" data-r="explorar" href="#explorar">Explorar</a><a class="l" data-r="comparador" href="#comparador">Comparador</a><a class="l" data-r="encuentra" href="#encuentra">Encuentra tu producto</a><a class="l" data-r="favoritos" href="#favoritos">Favoritos <span id="fc"></span></a>
+<button class="ib" data-a="theme" aria-label="Cambiar tema">◐</button></nav></header>
+<nav class="bn glass" aria-label="Móvil"><a data-r="home" href="#home"><span>⌂</span>Inicio</a><a data-r="explorar" href="#explorar"><span>◫</span>Explorar</a><a data-r="comparador" href="#comparador"><span>⚖</span>Comparar</a><a data-r="encuentra" href="#encuentra"><span>✦</span>Encuentra</a><a data-r="favoritos" href="#favoritos"><span>♡</span>Favoritos</a></nav>
+<main id="m"></main>
+<div class="tray glass" id="tray"></div><div id="tip"></div><div id="toast" class="glass" role="status"></div>
+<footer><div class="w"><div class="k">Aviso de transparencia</div><p class="mut">Lumen es una plataforma en Fase 1. Todos los productos, precios y puntuaciones son <b>datos ficticios de demostración</b>. En el futuro, algunos enlaces serán de afiliado (p. ej. Amazon Afiliados): si compras a través de ellos podemos recibir una comisión, sin coste adicional para ti. Nunca influirá en las puntuaciones.</p><p class="mut">© Lumen · Diseño <em>Liquid Glass</em></p></div></footer>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+let S=Object.assign({fav:[],lists:[],cmp:[],hist:[]},ld('lumen1',{}));
+const sv=()=>{try{localStorage.setItem('lumen1',JSON.stringify(S))}catch(e){}};
+// ---- DATOS (sustituibles por catálogo real): w = pesos configurables por categoría; sp = especificaciones (1 mejor alto, -1 mejor bajo)
+const C={aud:{n:'Auriculares',e:'🎧',d:['Sonido','Autonomía','Comodidad','Cancelación','Conectividad','Calidad-precio'],w:[.25,.2,.15,.2,.1,.1],sp:{'Autonomía (h)':1,'Peso (g)':-1,'Bluetooth':1},u:{Viajar:[1,3],Deporte:[2,4],Música:[0,5],Trabajo:[3,2]}},
+rel:{n:'Smartwatches',e:'⌚',d:['Pantalla','Autonomía','Salud','Comodidad','Conectividad','Calidad-precio'],w:[.2,.2,.25,.15,.1,.1],sp:{'Autonomía (días)':1,'Peso (g)':-1,'Resistencia (ATM)':1},u:{Deporte:[2,1],Viajar:[1,4],Diario:[3,0],Ahorro:[5,3]}}};
+const P=[];const A=(id,n,c,sub,p,old,s,sp,t,pr,co,h)=>P.push({id,n:'Demo '+n,c,sub,p,old,s,sp,t,pr,co,h,desc:'Producto de demostración ('+sub.toLowerCase()+'). Datos ficticios para visualizar la plataforma.',url:null});
+A('a1','Aura One','aud','Cancelación activa',249,299,[9,8,8,9,9,6],[30,254,5.3],['Mejor para viajar','Más equilibrado'],['Cancelación de ruido líder','Gran autonomía','Multipunto'],['Precio elevado','Estuche voluminoso'],255);
+A('a2','Pulse Air','aud','True wireless',129,null,[7,6,7,6,8,9],[8,5,5.3],['Mejor precio'],['Muy compactos','Buen precio'],['Autonomía media','Cancelación básica'],200);
+A('a3','Nimbus Studio','aud','Estudio',349,null,[10,6,7,5,7,5],[24,310,5.2],['Mejor sonido'],['Sonido de referencia','Construcción premium'],['Pesados','Caros'],290);
+A('a4','Drift Sport','aud','Deportivos',89,109,[6,7,9,3,7,9],[10,6,5.2],['Mejor para deporte'],['Ligeros y estables','Resistentes al sudor'],['Sin cancelación'],20);
+A('a5','Orbit Neck','aud','Neckband',59,null,[5,9,8,2,6,10],[28,32,5.0],['Mejor autonomía','Mejor precio'],['Autonomía enorme','Económicos'],['Sonido simple','Conectividad básica'],160);
+A('r1','Chrono Prime','rel','Premium',449,null,[9,6,9,9,9,6],[2,52,10],['Más completo'],['Pantalla excelente','Sensores avanzados'],['Se carga cada 2 días','Caro'],240);
+A('r2','Chrono Fit','rel','Deportivo',199,249,[7,8,8,8,7,9],[7,38,5],['Más equilibrado','Mejor para deporte'],['Muy equilibrado','Ligero'],['Pantalla correcta'],340);
+A('r3','Lumen Lite','rel','Básico',79,null,[5,9,6,5,6,10],[14,28,3],['Mejor precio','Mejor autonomía'],['Dos semanas de batería','Económico'],['Pantalla sencilla'],120);
+A('r4','Atlas Trek','rel','Outdoor',329,null,[7,10,7,8,8,7],[14,68,10],['Mejor para viajar'],['Batería enorme','Robusto'],['Pesado'],40);
+A('r5','Vela Style','rel','Moda',229,null,[8,5,6,9,7,6],[2,34,3],['Mejor diseño'],['Muy cómodo y elegante'],['Poca autonomía','Salud limitada'],320);
+const gs=p=>+C[p.c].w.reduce((a,w,i)=>a+w*p.s[i],0).toFixed(1);
+const byId=id=>P.find(p=>p.id===id),eur=n=>n.toLocaleString('es-ES')+' €',COL=['#5b6cff','#ff6fae','#17b890','#f59e0b','#8b5cf6'];
+const ph=(p,i=0)=>`<div class="ph" style="--h:${p.h+i*45}"><span aria-hidden="true">${C[p.c].e}</span><b>DEMO</b></div>`;
+const card=p=>`<article class="glass card rv"><a href="#producto-${p.id}" aria-label="${p.n}">${ph(p)}</a><div style="flex:1"><div class="row sp"><h3><a href="#producto-${p.id}">${p.n}</a></h3><span class="sc">${gs(p)}</span></div><div class="mut" style="font-size:.85rem">${p.sub}</div><div class="row" style="margin:8px 0">${p.t.slice(0,2).map(t=>`<span class="tg">${t}</span>`).join('')}</div>
+<div class="row sp"><b>${eur(p.p)}</b>${p.old?`<s class="mut" style="font-size:.8rem">${eur(p.old)}</s>`:''}<span class="row" style="gap:6px"><button class="ib ${S.cmp.includes(p.id)?'on':''}" data-a="cmp" data-i="${p.id}" aria-label="Comparar" title="Comparar">⚖</button><button class="ib ${S.fav.includes(p.id)?'on':''}" data-a="fav" data-i="${p.id}" aria-label="Favorito" title="Favorito">♥</button></span></div></div></article>`;
+const meta=(t,d)=>{document.title=t+' — Lumen';$('meta[name=description]').content=d};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),1800)};
+// ---- PÁGINAS
+const X={cat:'',q:'',sort:'score',max:500,tag:'',view:'grid'};
+const home=()=>{meta('Elige mejor','Descubre, compara y elige productos con más información.');return `<div><section class="hero w"><div class="k">Plataforma de descubrimiento · Demo</div><h1 style="margin-top:18px">Descubre lo que <em>realmente</em> merece la pena.</h1><p class="mut">Compara, analiza y decide con datos claros. Lumen te ayuda a <em style="font-size:1.3em">elegir mejor</em>, no solo a comprar.</p>
+<div class="sb"><input type="text" id="hq" placeholder="Busca auriculares, smartwatches…" aria-label="Buscar" autocomplete="off"><div class="sg glass" id="sg" hidden></div></div><div class="row" style="justify-content:center;margin-top:22px"><a class="btn" href="#encuentra">✦ Encuentra tu producto</a><a class="btn g" href="#comparador">Abrir comparador</a></div></section>
+<section class="w sec"><div class="k">Categorías</div><div class="cols" style="margin-top:16px">${Object.entries(C).map(([k,c])=>`<a class="glass pad rv card" href="#explorar" data-a="cat" data-i="${k}"><span style="font-size:2.6rem">${c.e}</span><h2 style="font-size:2rem">${c.n.split(' ')[0]} <em>${P.filter(p=>p.c===k).length} demos</em></h2></a>`).join('')}</div></section>
+<section class="w sec"><h2>Destacados <em>del momento</em></h2><div class="grid" style="margin-top:26px">${[...P].sort((a,b)=>gs(b)-gs(a)).slice(0,4).map(card).join('')}</div></section>
+<section class="w sec"><div class="k">Comparativas populares</div><div class="cols" style="margin-top:16px">${[['Los mejores para viajar',['a1','a2','a5'],'Auriculares'],['Deporte frente a premium',['r1','r2','r4'],'Smartwatches']].map(([t,ids,c])=>`<div class="glass pad rv"><h3>${t}</h3><p class="mut">${c} · ${ids.length} modelos demo</p><button class="btn g" data-a="quick" data-i="${ids.join(',')}">Comparar →</button></div>`).join('')}</div></section>
+<section class="w sec"><h2>Cómo <em>funciona</em></h2><div class="cols" style="margin-top:26px">${[['01','Cuéntanos qué necesitas','Presupuesto, uso y prioridades.'],['02','Compara con criterio','Radar, tabla y diferencias destacadas.'],['03','Decide con confianza','Ventajas, sacrificios y alternativas.']].map(x=>`<div class="glass pad rv"><em style="font-size:2.6rem">${x[0]}</em><h3>${x[1]}</h3><p class="mut">${x[2]}</p></div>`).join('')}</div></section>
+<section class="w sec"><div class="glass pad rv" style="padding:clamp(28px,6vw,64px)"><div class="k">Editorial</div><h2 style="margin:12px 0">Menos ruido, <em>más criterio</em>.</h2><p class="mut" style="max-width:600px">Puntuamos con criterios ponderados que cambian según la categoría: en auriculares pesa la cancelación; en smartwatches, la salud. Los pesos son configurables y transparentes.</p></div></section></div>`};
+const filt=()=>{let l=P.filter(p=>(!X.cat||p.c===X.cat)&&p.p<=X.max&&(!X.tag||p.t.includes(X.tag))&&(p.n+p.sub+C[p.c].n).toLowerCase().includes(X.q.toLowerCase()));
+return l.sort((a,b)=>X.sort==='score'?gs(b)-gs(a):X.sort==='asc'?a.p-b.p:b.p-a.p)};
+const res=()=>{const l=filt();$('#res').className=X.view==='list'?'grid list':'grid';$('#res').innerHTML=l.length?l.map(card).join(''):`<div class="empty glass" style="grid-column:1/-1"><big>🔍</big><h3>Sin resultados</h3><p class="mut">Prueba con otros filtros.</p></div>`;reveal()};
+const explorar=()=>{meta('Explorar','Catálogo navegable con filtros.');const tags=[...new Set(P.flatMap(p=>p.t))];return `<div class="w sec"><h1 style="font-size:clamp(2.2rem,6vw,4rem)">Explora <em>sin prisa</em></h1>
+<div class="glass pad" style="margin:24px 0"><div class="row" style="margin-bottom:14px"><button class="chip ${X.cat?'':'on'}" data-a="cat" data-i="">Todo</button>${Object.entries(C).map(([k,c])=>`<button class="chip ${X.cat===k?'on':''}" data-a="cat" data-i="${k}">${c.e} ${c.n}</button>`).join('')}</div>
+<div class="cols"><input type="text" id="xq" value="${X.q}" placeholder="Buscar…" aria-label="Buscar"><select id="xs" aria-label="Ordenar"><option value="score">Mejor puntuación</option><option value="asc">Precio ↑</option><option value="desc">Precio ↓</option></select><label class="mut">Precio máx.: <b id="xm">${X.max} €</b><input type="range" id="xr" min="50" max="500" step="10" value="${X.max}" style="width:100%"></label><select id="xt" aria-label="Etiqueta"><option value="">Todas las etiquetas</option>${tags.map(t=>`<option ${X.tag===t?'selected':''}>${t}</option>`).join('')}</select></div>
+<div class="row" style="margin-top:12px"><button class="chip ${X.view==='grid'?'on':''}" data-a="view" data-i="grid">▦ Cuadrícula</button><button class="chip ${X.view==='list'?'on':''}" data-a="view" data-i="list">☰ Lista</button></div></div><div class="grid" id="res">${'<div class="sk"></div>'.repeat(4)}</div></div>`};
+const radar=(ps,c)=>{const d=C[c].d,n=d.length,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[180+r*Math.cos(a),180+r*Math.sin(a)]};
+let s=`<svg class="rad" viewBox="0 0 360 360" role="img" aria-label="Gráfico radar comparativo">`;
+[2,4,6,8,10].forEach(v=>s+=`<polygon fill="none" stroke="currentColor" stroke-opacity=".15" points="${d.map((_,i)=>pt(i,v*12).join(',')).join(' ')}" style="animation:none"/>`);
+d.forEach((x,i)=>{const[a,b]=pt(i,120),[l,m]=pt(i,142);s+=`<line x1="180" y1="180" x2="${a}" y2="${b}" stroke="currentColor" stroke-opacity=".15"/><text x="${l}" y="${m}" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="700" fill="currentColor">${x}</text>`});
+ps.forEach(p=>{if(RH.includes(p.id))return;const col=COL[S.cmp.indexOf(p.id)];s+=`<g><polygon points="${p.s.map((v,i)=>pt(i,v*12).join(',')).join(' ')}" fill="${col}" fill-opacity=".18" stroke="${col}" stroke-width="2.5"/>${p.s.map((v,i)=>{const[x,y]=pt(i,v*12);return`<circle cx="${x}" cy="${y}" r="6" fill="${col}" data-t="${p.n} · ${d[i]}: ${v}/10"/>`}).join('')}</g>`});return s+'</svg>'};
+let RH=[];
+const comparador=()=>{meta('Comparador','Compara hasta cinco productos con gráfico radar.');const ps=S.cmp.map(byId).filter(Boolean),c=ps[0]&&ps[0].c;
+const pick=Object.entries(C).map(([k,cc])=>`<div style="margin-top:10px"><div class="k">${cc.n}</div><div class="row" style="margin-top:6px">${P.filter(p=>p.c===k).map(p=>`<button class="chip ${S.cmp.includes(p.id)?'on':''}" data-a="cmp" data-i="${p.id}">${p.n.replace('Demo ','')}</button>`).join('')}</div></div>`).join('');
+let body=`<div class="empty glass"><big>⚖</big><h3>Elige de 2 a 5 productos</h3><p class="mut">Selecciona modelos de la misma categoría para compararlos.</p></div>`;
+if(ps.length>1){const cc=C[c],best=(arr,f)=>arr.indexOf(f(...arr));const rows=[['Precio',ps.map(p=>p.p),-1,eur],['Puntuación global',ps.map(gs),1,v=>v+'/10'],...cc.d.map((d,i)=>[d,ps.map(p=>p.s[i]),1,v=>v+'/10']),...Object.entries(cc.sp).map(([k,dir],i)=>[k,ps.map(p=>p.sp[i]),dir,v=>v])];
+const top=ps.reduce((a,b)=>gs(b)>gs(a)?b:a),cheap=ps.reduce((a,b)=>b.p<a.p?b:a);
+body=`<div class="cols"><div class="glass pad"><div class="row" style="margin-bottom:10px">${ps.map((p,i)=>`<button class="chip ${RH.includes(p.id)?'':'on'}" style="${RH.includes(p.id)?'':'background:'+COL[i]}" data-a="tog" data-i="${p.id}" aria-pressed="${!RH.includes(p.id)}">${p.n.replace('Demo ','')}</button>`).join('')}</div>${radar(ps,c)}</div>
+<div class="glass pad"><div class="k">Resumen comparativo</div><h2 style="font-size:1.9rem;margin:10px 0"><em>${top.n.replace('Demo ','')}</em> lidera la puntuación global (${gs(top)}).</h2><p class="mut">${cheap.id===top.id?'Además es el más económico.':`El más económico es <b>${cheap.n.replace('Demo ','')}</b> (${eur(cheap.p)}), con ${gs(cheap)} puntos.`}</p><p class="mut">Datos ficticios. Las puntuaciones se calculan con pesos por categoría: ${cc.d.map((d,i)=>`${d} ${Math.round(cc.w[i]*100)}%`).join(' · ')}.</p></div></div>
+<div class="glass tw" style="margin-top:18px"><table><thead><tr><th></th>${ps.map(p=>`<th><a href="#producto-${p.id}">${p.n.replace('Demo ','')}</a></th>`).join('')}</tr></thead><tbody>${rows.map(([l,v,dir,f])=>{const b=dir>0?Math.max(...v):Math.min(...v),w=dir>0?Math.min(...v):Math.max(...v);return`<tr><td class="mut">${l}</td>${v.map(x=>`<td class="${x===b&&b!==w?'best':x===w&&b!==w?'worst':''}">${f(x)}${x===b&&b!==w?' ▲':''}</td>`).join('')}</tr>`}).join('')}<tr><td class="mut">Ventajas</td>${ps.map(p=>`<td>${p.pr.map(x=>'＋ '+x).join('<br>')}</td>`).join('')}</tr><tr><td class="mut">Inconvenientes</td>${ps.map(p=>`<td>${p.co.map(x=>'－ '+x).join('<br>')}</td>`).join('')}</tr></tbody></table></div>`}
+return `<div class="w sec"><h1 style="font-size:clamp(2.2rem,6vw,4rem)">Compara <em>con criterio</em></h1><div class="glass pad" style="margin:24px 0">${pick}${ps.length?'<button class="btn g" style="margin-top:14px" data-a="clr">Vaciar selección</button>':''}</div>${body}</div>`};
+const W={c:'aud',b:300,u:'',pri:[],ign:[],out:0};
+// Recomendador basado en reglas. IA futura: sustituir por provider.recommend(prefs, catálogo) con la misma firma.
+const recommend=(w,cat=P)=>{const c=C[w.c];return cat.filter(p=>p.c===w.c).map(p=>{let tw=0,t=0;c.d.forEach((d,i)=>{const k=c.w[i]*(w.ign.includes(i)?0:1)*(w.pri.includes(i)?2.5:1)*((c.u[w.u]||[]).includes(i)?2:1);tw+=k;t+=k*p.s[i]});let sc=t/tw;const over=p.p>w.b;if(over)sc-=Math.min(3,(p.p-w.b)/w.b*6);
+const ord=c.d.map((d,i)=>[d,p.s[i],i]);return{p,sc,over,why:[...ord].sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]),low:ord.filter(x=>!w.ign.includes(x[2])).sort((a,b)=>a[1]-b[1])[0]}}).sort((a,b)=>b.sc-a.sc)};
+const encuentra=()=>{meta('Encuentra tu producto','Asistente de recomendación basado en reglas.');const c=C[W.c],ch=(a,k,i,l)=>`<button class="chip ${a?'on':''}" data-a="${k}" data-i="${i}">${l}</button>`;
+let out='';if(W.out){const r=recommend(W),[t,...alt]=r;out=`<div class="glass pad" style="margin-top:22px"><div class="k">Más recomendado</div><div class="cols" style="margin-top:12px"><a href="#producto-${t.p.id}">${ph(t.p)}</a><div><h2 style="font-size:2rem">${t.p.n}</h2><p>Encaja por: <b>${t.why.join(' y ')}</b>${t.over?'':', y entra en tu presupuesto'}.</p><p class="mut">Sacrificas: ${t.low[0]} (${t.low[1]}/10)${t.over?` · supera tu presupuesto en ${eur(t.p.p-W.b)}`:''}.</p><span class="sc">${t.sc.toFixed(1)} afinidad</span></div></div></div><div class="cols" style="margin-top:18px">${alt.slice(0,3).map(a=>`<div class="glass pad"><h3><a href="#producto-${a.p.id}">${a.p.n}</a></h3><p class="mut" style="font-size:.9rem">Destaca en ${a.why.join(', ')}. Sacrificas ${a.low[0]} (${a.low[1]}/10)${a.over?' · fuera de presupuesto':''}.</p><span class="sc">${a.sc.toFixed(1)}</span></div>`).join('')}</div>`}
+return `<div class="w sec"><h1 style="font-size:clamp(2.2rem,6vw,4rem)">Encuentra tu producto <em>ideal</em></h1><div class="glass pad" style="margin-top:24px;display:grid;gap:20px"><div><div class="k">1 · Qué necesitas</div><div class="row" style="margin-top:8px">${Object.entries(C).map(([k,x])=>ch(W.c===k,'wc',k,x.e+' '+x.n)).join('')}</div></div>
+<div><div class="k">2 · Presupuesto: <b id="wb">${W.b} €</b></div><input type="range" id="wr" min="50" max="500" step="10" value="${W.b}" style="width:100%" aria-label="Presupuesto"></div>
+<div><div class="k">3 · Uso principal</div><div class="row" style="margin-top:8px">${Object.keys(c.u).map(u=>ch(W.u===u,'wu',u,u)).join('')}</div></div>
+<div><div class="k">4 · Prioridades</div><div class="row" style="margin-top:8px">${c.d.map((d,i)=>ch(W.pri.includes(i),'wp',i,d)).join('')}</div></div>
+<div><div class="k">5 · No me importan</div><div class="row" style="margin-top:8px">${c.d.map((d,i)=>ch(W.ign.includes(i),'wi',i,d)).join('')}</div></div><div><button class="btn" data-a="go">✦ Ver recomendación</button></div></div>${out}</div>`};
+const favoritos=()=>{meta('Favoritos','Tu colección personal.');const f=S.fav.map(byId).filter(Boolean),h=S.hist.map(byId).filter(Boolean);
+return `<div class="w sec"><h1 style="font-size:clamp(2.2rem,6vw,4rem)">Tu <em>colección</em></h1>${f.length?`<div class="row" style="margin:20px 0"><button class="btn" data-a="favcmp">⚖ Comparar guardados</button></div><div class="grid">${f.map(card).join('')}</div>`:`<div class="empty glass" style="margin-top:24px"><big>♡</big><h3>Aún no hay favoritos</h3><p class="mut">Pulsa ♥ en cualquier producto para guardarlo.</p><a class="btn" href="#explorar">Explorar</a></div>`}
+<h2 style="font-size:2rem;margin:44px 0 16px">Listas</h2><div class="row"><input type="text" id="nl" placeholder="Nombre de la lista" style="max-width:300px" aria-label="Nueva lista"><button class="btn g" data-a="nl">Crear lista</button></div>
+<div class="cols" style="margin-top:18px">${S.lists.map((l,li)=>`<div class="glass pad"><div class="row sp"><h3>${l.name}</h3><button class="ib" data-a="dl" data-i="${li}" aria-label="Eliminar lista">✕</button></div><ul class="pl">${l.ids.map(id=>`<li class="row sp"><a href="#producto-${id}">${byId(id).n}</a><button class="chip" data-a="rl" data-i="${li}|${id}">Quitar</button></li>`).join('')||'<li class="mut">Vacía</li>'}</ul>${f.length?`<select data-l="${li}" aria-label="Añadir a la lista"><option value="">+ Añadir favorito…</option>${f.filter(p=>!l.ids.includes(p.id)).map(p=>`<option value="${p.id}">${p.n}</option>`).join('')}</select>`:''}</div>`).join('')}</div>
+<h2 style="font-size:2rem;margin:44px 0 16px">Consultados <em>recientemente</em></h2>${h.length?`<div class="grid">${h.slice(0,4).map(card).join('')}</div>`:'<p class="mut">Tu historial aparecerá aquí.</p>'}</div>`};
+let GI=0;
+const prod=id=>{const p=byId(id);if(!p)return `<div class="w sec"><div class="empty glass"><big>∅</big><h3>Producto no encontrado</h3><a class="btn" href="#explorar">Explorar</a></div></div>`;
+S.hist=[id,...S.hist.filter(x=>x!==id)].slice(0,8);sv();meta(p.n,p.desc);const c=C[p.c],alt=P.filter(x=>x.c===p.c&&x.id!==id).sort((a,b)=>Math.abs(a.p-p.p)-Math.abs(b.p-p.p)).slice(0,3);
+return `<div class="w sec"><a class="mut" href="#explorar">← Volver a explorar</a><div class="cols" style="margin-top:18px;align-items:start"><div><div id="gal">${ph(p,GI)}</div><div class="row" style="margin-top:12px">${[0,1,2].map(i=>`<button class="chip ${GI===i?'on':''}" data-a="img" data-i="${i}">Vista ${i+1}</button>`).join('')}</div></div>
+<div><div class="k">${c.n} · ${p.sub}</div><h1 style="font-size:clamp(2.2rem,5vw,3.6rem);margin:8px 0">${p.n}</h1><p class="mut">${p.desc}</p><div class="row">${p.t.map(t=>`<span class="tg">${t}</span>`).join('')}</div>
+<p style="font-size:2rem;font-weight:800;margin:14px 0">${eur(p.p)} ${p.old?`<s class="mut" style="font-size:1rem">${eur(p.old)}</s>`:''}</p><div class="row"><button class="btn" disabled title="Enlace de afiliado disponible en la Fase 2">Comprar · próximamente</button><button class="ib ${S.fav.includes(id)?'on':''}" data-a="fav" data-i="${id}" aria-label="Favorito">♥</button><button class="ib ${S.cmp.includes(id)?'on':''}" data-a="cmp" data-i="${id}" aria-label="Comparar">⚖</button></div><p class="mut" style="font-size:.78rem">Botón en modo demostración. Futuro enlace: rel="sponsored noopener noreferrer".</p></div></div>
+<div class="cols" style="margin-top:22px"><div class="glass pad"><div class="row sp"><h3>Puntuación global</h3><span class="sc" style="font-size:1.3rem">${gs(p)}</span></div>${c.d.map((d,i)=>`<div style="margin-top:12px"><div class="row sp" style="font-size:.85rem"><span>${d}</span><b>${p.s[i]}/10</b></div><div class="bar"><i style="width:${p.s[i]*10}%"></i></div></div>`).join('')}</div>
+<div class="glass pad"><h3>Ventajas</h3><ul class="pl">${p.pr.map(x=>`<li class="best">＋ ${x}</li>`).join('')}</ul><h3 style="margin-top:18px">Inconvenientes</h3><ul class="pl">${p.co.map(x=>`<li class="worst">－ ${x}</li>`).join('')}</ul></div>
+<div class="glass pad"><h3>Especificaciones</h3><ul class="pl">${Object.keys(c.sp).map((k,i)=>`<li class="row sp"><span class="mut">${k}</span><b>${p.sp[i]}</b></li>`).join('')}</ul></div></div>
+<h2 style="font-size:2rem;margin:40px 0 16px">Alternativas <em>a considerar</em></h2><div class="grid">${alt.map(card).join('')}</div></div>`};
+// ---- ROUTER
+const reveal=()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.08});$$('.rv:not(.v)').forEach(e=>io.observe(e))};
+const upd=()=>{$('#fc').textContent=S.fav.length?`(${S.fav.length})`:'';const t=$('#tray'),n=S.cmp.length;t.className='tray glass'+(n&&(location.hash.slice(1)||'home')!=='comparador'?' s':'');t.innerHTML=`<span><b>${n}</b> para comparar</span><a class="btn" href="#comparador" style="padding:8px 16px">Comparar</a>`};
+function route(){const h=location.hash.slice(1)||'home',v=h.startsWith('producto-')?'p':h,m=$('#m');m.innerHTML=({home,explorar,comparador,encuentra,favoritos,p:()=>prod(h.slice(9))}[v]||home)();$$('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===v));window.scrollTo(0,0);upd();reveal();
+if(v==='explorar'){$('#xs').value=X.sort;setTimeout(res,350)}if(v==='home')hsearch()}
+function hsearch(){const i=$('#hq'),g=$('#sg');i.oninput=()=>{const q=i.value.trim().toLowerCase(),r=q?P.filter(p=>(p.n+p.sub+C[p.c].n).toLowerCase().includes(q)).slice(0,5):[];g.hidden=!r.length;g.innerHTML=r.map(p=>`<a href="#producto-${p.id}"><span>${p.n}</span><span class="mut">${C[p.c].n}</span></a>`).join('')};i.onkeydown=e=>{if(e.key==='Enter'){X.q=i.value;X.cat='';location.hash='explorar'}}}
+const rer=()=>{const y=scrollY;route();scrollTo(0,y)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=b.dataset.i;
+if(a==='fav'){const on=S.fav.includes(i);S.fav=on?S.fav.filter(x=>x!==i):[...S.fav,i];sv();toast(on?'Eliminado de favoritos':'Guardado en favoritos ♥');$$(`[data-a=fav][data-i="${i}"]`).forEach(x=>{x.classList.toggle('on',!on);x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});upd();if(location.hash==='#favoritos')rer()}
+else if(a==='cmp'){const p=byId(i);if(S.cmp.includes(i))S.cmp=S.cmp.filter(x=>x!==i);else{if(S.cmp.length&&byId(S.cmp[0]).c!==p.c)S.cmp=[];if(S.cmp.length>=5)return toast('Máximo 5 productos');S.cmp.push(i)}sv();$$(`[data-a=cmp][data-i="${i}"]`).forEach(x=>x.classList.toggle('on',S.cmp.includes(i)));upd();if(location.hash==='#comparador')rer()}
+else if(a==='quick'){S.cmp=i.split(',');RH=[];sv();location.hash='comparador'}
+else if(a==='clr'){S.cmp=[];RH=[];sv();rer()}
+else if(a==='tog'){RH=RH.includes(i)?RH.filter(x=>x!==i):[...RH,i];rer()}
+else if(a==='cat'){X.cat=i;if(location.hash==='#explorar')rer()}
+else if(a==='view'){X.view=i;$$('[data-a=view]').forEach(x=>x.classList.toggle('on',x.dataset.i===i));res()}
+else if(a==='img'){GI=+i;rer()}
+else if(a==='theme'){const d=document.documentElement,dk=getComputedStyle(d).getPropertyValue('--bg').trim()==='#0a0c14';d.dataset.theme=dk?'light':'dark'}
+else if(a==='wc'){W.c=i;W.u='';W.pri=[];W.ign=[];W.out=0;rer()}
+else if(a==='wu'){W.u=W.u===i?'':i;rer()}
+else if(a==='wp'||a==='wi'){const k=a==='wp'?'pri':'ign',o=a==='wp'?'ign':'pri',n=+i;W[k]=W[k].includes(n)?W[k].filter(x=>x!==n):[...W[k],n];W[o]=W[o].filter(x=>x!==n);rer()}
+else if(a==='go'){W.out=1;rer();$('.glass.pad[style*="22px"]')?.scrollIntoView({behavior:'smooth'})}
+else if(a==='favcmp'){const f=S.fav.map(byId).filter(Boolean),c=f[0].c;S.cmp=f.filter(p=>p.c===c).slice(0,5).map(p=>p.id);sv();if(S.cmp.length<2)toast('Guarda al menos 2 de la misma categoría');location.hash='comparador'}
+else if(a==='nl'){const v=$('#nl').value.trim();if(v){S.lists.push({name:v,ids:[]});sv();rer()}}
+else if(a==='dl'){S.lists.splice(+i,1);sv();rer()}
+else if(a==='rl'){const[l,id]=i.split('|');S.lists[l].ids=S.lists[l].ids.filter(x=>x!==id);sv();rer()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='xq'){X.q=t.value;res()}else if(t.id==='xr'){X.max=+t.value;$('#xm').textContent=X.max+' €';res()}else if(t.id==='wr'){W.b=+t.value;$('#wb').textContent=W.b+' €'}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='xs'){X.sort=t.value;res()}else if(t.id==='xt'){X.tag=t.value;res()}else if(t.dataset.l!==undefined&&t.value){S.lists[+t.dataset.l].ids.push(t.value);sv();rer()}});
+document.addEventListener('mouseover',e=>{const t=e.target.dataset&&e.target.dataset.t,tp=$('#tip');if(t){tp.textContent=t;tp.style.opacity=1}else tp.style.opacity=0});
+document.addEventListener('mousemove',e=>{const tp=$('#tip');tp.style.left=e.clientX+14+'px';tp.style.top=e.clientY+14+'px'});
+addEventListener('hashchange',route);route();
+</script></body></html>
